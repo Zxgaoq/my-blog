@@ -4,9 +4,9 @@
   const navToggle = document.getElementById('navToggle');
   const navMenu = document.getElementById('navMenu');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const sections = navLinks
-    .map((link) => document.querySelector(link.getAttribute('href')))
-    .filter(Boolean);
+  const subLinks = Array.from(document.querySelectorAll('.nav-sublink'));
+  const allLinks = [...navLinks, ...subLinks];
+  const sections = Array.from(document.querySelectorAll('main .resume-section[id]'));
 
   // Mobile navigation toggle
   if (navToggle && navMenu) {
@@ -15,7 +15,7 @@
       navToggle.setAttribute('aria-expanded', String(open));
     });
 
-    navLinks.forEach((link) => {
+    allLinks.forEach((link) => {
       link.addEventListener('click', () => {
         navMenu.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
@@ -23,17 +23,30 @@
     });
   }
 
-  // ScrollSpy active nav state
+  // ScrollSpy active nav state (supports top-level + company sub-sections)
   function updateActiveNav() {
     const scrollPos = window.scrollY + window.innerHeight * 0.35;
-    let currentId = sections[0] ? sections[0].id : '';
+    let activeSection = sections[0];
     for (const section of sections) {
       if (section.offsetTop <= scrollPos) {
-        currentId = section.id;
+        activeSection = section;
       }
     }
+    if (!activeSection) return;
+
+    const activeId = activeSection.id;
+    const activeGroup = activeSection.getAttribute('data-nav-group');
+
     navLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${currentId}`);
+      const group = link.getAttribute('data-group');
+      const isMatch =
+        link.getAttribute('href') === `#${activeId}` ||
+        (group && activeGroup && group === activeGroup);
+      link.classList.toggle('active', Boolean(isMatch));
+    });
+
+    subLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
     });
   }
 

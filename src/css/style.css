@@ -3,12 +3,13 @@
 :root {
   --primary: #bd5d38;
   --primary-hover: #9f4b2a;
+  --primary-soft: rgba(189, 93, 56, 0.08);
   --ink: #343a40;
   --muted: #6c757d;
   --subtle: #868e96;
   --bg: #ffffff;
   --surface-soft: #f8f9fa;
-  --border: rgba(0, 0, 0, 0.1);
+  --border: rgba(0, 0, 0, 0.09);
   --sidebar-width: 17rem;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
 }
@@ -47,11 +48,12 @@ a:hover {
 
 h1,
 h2,
-h3 {
+h3,
+h4 {
   margin-top: 0;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 h1 {
@@ -62,7 +64,7 @@ h1 {
 h2 {
   font-size: clamp(1.85rem, 3.2vw, 2.5rem);
   letter-spacing: -0.015em;
-  margin-bottom: 2.5rem;
+  margin-bottom: 2.25rem;
 }
 
 h3 {
@@ -171,6 +173,33 @@ h3 {
   text-decoration: none;
 }
 
+.nav-sublist {
+  list-style: none;
+  margin: 0.1rem 0 0.45rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.nav-sublink {
+  display: block;
+  padding: 0.28rem 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: rgba(255, 255, 255, 0.56);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.nav-sublink:hover,
+.nav-sublink.active {
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
 /* Desktop Sidebar Layout */
 @media (min-width: 992px) {
   body {
@@ -214,7 +243,7 @@ h3 {
   }
 
   .nav-link {
-    padding: 0.6rem 0;
+    padding: 0.55rem 0;
   }
 }
 
@@ -229,7 +258,7 @@ h3 {
   display: flex;
   align-items: center;
   padding: 4.5rem 1.5rem;
-  max-width: 68rem;
+  max-width: 78rem;
 }
 
 .resume-section-content {
@@ -245,13 +274,13 @@ h3 {
 @media (min-width: 768px) {
   .resume-section {
     min-height: 100vh;
-    padding: 5rem 3.25rem;
+    padding: 3.5rem 3.25rem;
   }
 }
 
 @media (min-width: 992px) {
   .resume-section {
-    padding: 5rem 4rem;
+    padding: 3.25rem 4.5rem;
   }
 }
 
@@ -300,7 +329,7 @@ h3 {
   font-size: 1.08rem;
   line-height: 1.9;
   color: #495057;
-  max-width: 54rem;
+  max-width: 58rem;
   margin: 0 0 2.5rem;
 }
 
@@ -337,13 +366,212 @@ h3 {
   fill: currentColor;
 }
 
-/* Experience & Education Rows */
+/* ==========================================================================
+   Dedicated Full-Page Experience Sections (One Company Per Page)
+   ========================================================================== */
+.exp-kicker {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin-bottom: 0.65rem;
+}
+
+.exp-header {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .exp-header {
+    flex-direction: row;
+    align-items: flex-end;
+  }
+}
+
+.exp-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 2.9vw, 2.35rem);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.exp-role-line {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--subtle);
+}
+
+.exp-role-badge {
+  display: inline-block;
+  padding: 0.16rem 0.68rem;
+  border-radius: 4px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.exp-period {
+  flex-shrink: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-summary {
+  margin: 0 0 1.75rem;
+  font-size: 1.03rem;
+  line-height: 1.85;
+  color: #495057;
+  max-width: 64rem;
+}
+
+/* Highlights Strip (optional concise metric callouts) */
+.exp-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+@media (max-width: 767px) {
+  .exp-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+.exp-highlight-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.95rem 1.15rem;
+}
+
+.exp-highlight-value {
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-highlight-label {
+  margin-top: 0.25rem;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+/* Detailed Responsibility Blocks */
+.exp-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.exp-grid--single-col-last {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.exp-grid--single-col-last .exp-card--wide {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 900px) {
+  .exp-grid,
+  .exp-grid--single-col-last {
+    grid-template-columns: 1fr;
+  }
+
+  .exp-grid--single-col-last .exp-card--wide {
+    grid-column: auto;
+  }
+}
+
+.exp-card {
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.3rem 1.45rem;
+}
+
+.exp-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 0.75rem;
+}
+
+.exp-card-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.exp-card-title {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.exp-card-list {
+  margin: 0;
+  padding-left: 1.15rem;
+}
+
+.exp-card-list li {
+  margin-bottom: 0.52rem;
+  font-size: 0.94rem;
+  line-height: 1.75;
+  color: #495057;
+}
+
+.exp-card-list li:last-child {
+  margin-bottom: 0;
+}
+
+.exp-card-list strong {
+  color: var(--ink);
+}
+
+.exp-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.exp-tag {
+  display: inline-block;
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: #ffffff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+/* Education Row */
 .resume-item {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   gap: 0.65rem 2rem;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
 }
 
 .resume-item:last-child {
@@ -365,7 +593,6 @@ h3 {
   font-size: 1.05rem;
   font-weight: 600;
   color: var(--subtle);
-  margin-bottom: 1rem;
 }
 
 .resume-date {
@@ -374,25 +601,6 @@ h3 {
   font-weight: 600;
   color: var(--primary);
   font-variant-numeric: tabular-nums;
-}
-
-.resume-bullets {
-  margin: 0;
-  padding-left: 1.25rem;
-}
-
-.resume-bullets li {
-  margin-bottom: 0.65rem;
-  color: #495057;
-  line-height: 1.78;
-}
-
-.resume-bullets li:last-child {
-  margin-bottom: 0;
-}
-
-.resume-bullets strong {
-  color: var(--ink);
 }
 
 /* Skills List */
@@ -407,7 +615,7 @@ h3 {
 
 .skill-row {
   display: grid;
-  grid-template-columns: 7.5rem 1fr;
+  grid-template-columns: 8rem 1fr;
   gap: 0.5rem 1.5rem;
   align-items: baseline;
   padding-bottom: 1.15rem;
@@ -488,6 +696,10 @@ h3 {
   .resume-section {
     min-height: auto !important;
     padding: 1.5rem 0 !important;
-    page-break-inside: avoid;
+    page-break-after: always;
+  }
+
+  .resume-section:last-of-type {
+    page-break-after: auto;
   }
 }
