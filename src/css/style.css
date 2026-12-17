@@ -1,0 +1,493 @@
+/* StartBootstrap Resume Inspired — Clean Single-Page Resume Theme */
+
+:root {
+  --primary: #bd5d38;
+  --primary-hover: #9f4b2a;
+  --ink: #343a40;
+  --muted: #6c757d;
+  --subtle: #868e96;
+  --bg: #ffffff;
+  --surface-soft: #f8f9fa;
+  --border: rgba(0, 0, 0, 0.1);
+  --sidebar-width: 17rem;
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Helvetica Neue", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  color: var(--muted);
+  background-color: var(--bg);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  padding-top: 3.5rem;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+a:hover {
+  color: var(--primary-hover);
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 5vw, 4.25rem);
+  letter-spacing: -0.02em;
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.2vw, 2.5rem);
+  letter-spacing: -0.015em;
+  margin-bottom: 2.5rem;
+}
+
+h3 {
+  font-size: 1.38rem;
+  margin-bottom: 0.35rem;
+}
+
+.text-primary {
+  color: var(--primary);
+}
+
+/* ==========================================================================
+   Sidebar Navigation (StartBootstrap Resume Signature Layout)
+   ========================================================================== */
+#sideNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: var(--primary);
+  color: #ffffff;
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1.25rem;
+  min-height: 3.5rem;
+}
+
+.navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+}
+
+.navbar-brand:hover {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.profile-wrap {
+  display: none;
+}
+
+.img-profile {
+  width: 9.5rem;
+  height: 9.5rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 0.45rem solid rgba(255, 255, 255, 0.22);
+  display: block;
+}
+
+.navbar-toggler {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.375rem;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: transparent;
+  color: rgba(255, 255, 255, 0.9);
+  cursor: pointer;
+}
+
+.navbar-collapse {
+  display: none;
+  padding: 0.25rem 1.25rem 1rem;
+}
+
+.navbar-collapse.is-open {
+  display: block;
+}
+
+.navbar-nav {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.nav-link {
+  display: block;
+  padding: 0.55rem 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Desktop Sidebar Layout */
+@media (min-width: 992px) {
+  body {
+    padding-top: 0;
+    padding-left: var(--sidebar-width);
+  }
+
+  #sideNav {
+    top: 0;
+    left: 0;
+    right: auto;
+    width: var(--sidebar-width);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+  }
+
+  .nav-inner {
+    flex-direction: column;
+    padding: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .brand-text,
+  .navbar-toggler {
+    display: none;
+  }
+
+  .profile-wrap {
+    display: block;
+  }
+
+  .navbar-collapse {
+    display: block;
+    width: 100%;
+    padding: 0;
+  }
+
+  .nav-link {
+    padding: 0.6rem 0;
+  }
+}
+
+/* ==========================================================================
+   Main Resume Sections
+   ========================================================================== */
+.page-content {
+  width: 100%;
+}
+
+.resume-section {
+  display: flex;
+  align-items: center;
+  padding: 4.5rem 1.5rem;
+  max-width: 68rem;
+}
+
+.resume-section-content {
+  width: 100%;
+}
+
+.section-divider {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+@media (min-width: 768px) {
+  .resume-section {
+    min-height: 100vh;
+    padding: 5rem 3.25rem;
+  }
+}
+
+@media (min-width: 992px) {
+  .resume-section {
+    padding: 5rem 4rem;
+  }
+}
+
+/* About Section */
+.name-role {
+  display: inline-block;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 700;
+  margin-left: 0.65rem;
+  vertical-align: baseline;
+}
+
+.subheading {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--subtle);
+  letter-spacing: 0.02em;
+  margin-top: 0.75rem;
+  margin-bottom: 2.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 0.65rem;
+}
+
+.subheading-sep {
+  color: rgba(108, 117, 125, 0.45);
+}
+
+.copy-inline {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--subtle);
+  cursor: pointer;
+  transition: color 0.18s ease;
+}
+
+.copy-inline:hover {
+  color: var(--primary);
+  text-decoration: underline;
+}
+
+.lead {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  color: #495057;
+  max-width: 54rem;
+  margin: 0 0 2.5rem;
+}
+
+.social-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.social-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  background-color: #495057;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.social-icon:hover {
+  background-color: var(--primary);
+  color: #ffffff;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+.social-icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: currentColor;
+}
+
+/* Experience & Education Rows */
+.resume-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem 2rem;
+  margin-bottom: 3rem;
+}
+
+.resume-item:last-child {
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .resume-item {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+}
+
+.resume-item-main {
+  flex: 1 1 auto;
+}
+
+.resume-company {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--subtle);
+  margin-bottom: 1rem;
+}
+
+.resume-date {
+  flex-shrink: 0;
+  font-size: 0.96rem;
+  font-weight: 600;
+  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.resume-bullets {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.resume-bullets li {
+  margin-bottom: 0.65rem;
+  color: #495057;
+  line-height: 1.78;
+}
+
+.resume-bullets li:last-child {
+  margin-bottom: 0;
+}
+
+.resume-bullets strong {
+  color: var(--ink);
+}
+
+/* Skills List */
+.skills-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.15rem;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.5rem 1.5rem;
+  align-items: baseline;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+.skill-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.skill-label {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.skill-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--primary);
+  flex-shrink: 0;
+}
+
+.skill-detail {
+  color: #495057;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 576px) {
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+/* Copy Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 1.75rem;
+  transform: translateX(-50%) translateY(1rem);
+  background: var(--ink);
+  color: #ffffff;
+  padding: 0.6rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 2000;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Print Friendly */
+@media print {
+  #sideNav,
+  .social-icons,
+  .toast {
+    display: none !important;
+  }
+
+  body {
+    padding: 0 !important;
+  }
+
+  .resume-section {
+    min-height: auto !important;
+    padding: 1.5rem 0 !important;
+    page-break-inside: avoid;
+  }
+}
