@@ -8,6 +8,31 @@
   const allLinks = [...navLinks, ...subLinks];
   const sections = Array.from(document.querySelectorAll('main .resume-section[id]'));
 
+  const navGroups = Array.from(document.querySelectorAll('.nav-group'));
+  const groupToggles = Array.from(document.querySelectorAll('[data-toggle-group]'));
+
+  // Click parent nav item to expand/collapse its sub-items
+  groupToggles.forEach((toggle) => {
+    toggle.addEventListener('click', (e) => {
+      const groupEl = toggle.closest('.nav-group');
+      if (!groupEl) return;
+      const willOpen = !groupEl.classList.contains('is-open');
+      navGroups.forEach((g) => {
+        if (g !== groupEl) {
+          g.classList.remove('is-open');
+          const t = g.querySelector('[data-toggle-group]');
+          if (t) t.setAttribute('aria-expanded', 'false');
+        }
+      });
+      groupEl.classList.toggle('is-open', willOpen);
+      toggle.setAttribute('aria-expanded', String(willOpen));
+      // When collapsing while already viewing the group, stay in place instead of jumping
+      if (!willOpen) {
+        e.preventDefault();
+      }
+    });
+  });
+
   // Mobile navigation toggle
   if (navToggle && navMenu) {
     navToggle.addEventListener('click', () => {
@@ -17,15 +42,20 @@
 
     allLinks.forEach((link) => {
       link.addEventListener('click', () => {
+        if (link.hasAttribute('data-toggle-group')) return;
         navMenu.classList.remove('is-open');
         navToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  // ScrollSpy active nav state (supports top-level + company sub-sections)
+  // ScrollSpy active nav state (supports top-level + company/workflow sub-items)
+  const spyTargets = Array.from(
+    document.querySelectorAll('main .resume-section[id], main .wf-card[id]')
+  );
+
   function updateActiveNav() {
-    const scrollPos = window.scrollY + window.innerHeight * 0.35;
+    const scrollPos = window.scrollY + window.innerHeight * 0.32;
     let activeSection = sections[0];
     for (const section of sections) {
       if (section.offsetTop <= scrollPos) {
@@ -34,19 +64,27 @@
     }
     if (!activeSection) return;
 
-    const activeId = activeSection.id;
+    const activeSectionId = activeSection.id;
     const activeGroup = activeSection.getAttribute('data-nav-group');
+
+    let activeSubId = activeSectionId;
+    for (const target of spyTargets) {
+      const top = target.getBoundingClientRect().top + window.scrollY;
+      if (top <= scrollPos) {
+        activeSubId = target.id;
+      }
+    }
 
     navLinks.forEach((link) => {
       const group = link.getAttribute('data-group');
       const isMatch =
-        link.getAttribute('href') === `#${activeId}` ||
+        link.getAttribute('href') === `#${activeSectionId}` ||
         (group && activeGroup && group === activeGroup);
       link.classList.toggle('active', Boolean(isMatch));
     });
 
     subLinks.forEach((link) => {
-      link.classList.toggle('active', link.getAttribute('href') === `#${activeId}`);
+      link.classList.toggle('active', link.getAttribute('href') === `#${activeSubId}`);
     });
   }
 

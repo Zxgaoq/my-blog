@@ -37,11 +37,32 @@
     <div id="navMenu" class="navbar-collapse">
       <ul class="navbar-nav">
         <li><a class="nav-link active" href="#about">个人简介</a></li>
-        <li>
-          <a class="nav-link" href="#experience-qinjiu" data-group="experience">工作经历</a>
+        <li class="nav-group">
+          <a class="nav-link" href="#experience-qinjiu" data-group="experience" data-toggle-group aria-expanded="false">
+            <span>工作经历</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 3 11 8 6 13"></polyline>
+            </svg>
+          </a>
           <ul class="nav-sublist">
             <li><a class="nav-sublink" href="#experience-qinjiu">01 · 湖北秦九网络</a></li>
             <li><a class="nav-sublink" href="#experience-shuoboshi">02 · 武汉硕博士健康</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <a class="nav-link" href="#workflow" data-group="workflow" data-toggle-group aria-expanded="false">
+            <span>工作流</span>
+            <svg class="nav-caret" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 3 11 8 6 13"></polyline>
+            </svg>
+          </a>
+          <ul class="nav-sublist">
+            <li><a class="nav-sublink" href="#wf-01">01 · 剧本处理工作站</a></li>
+            <li><a class="nav-sublink" href="#wf-02">02 · Resolve AutoCut</a></li>
+            <li><a class="nav-sublink" href="#wf-03">03 · AutoMusic</a></li>
+            <li><a class="nav-sublink" href="#wf-04">04 · 声契 SoundSync</a></li>
+            <li><a class="nav-sublink" href="#wf-05">05 · Auto Export</a></li>
+            <li><a class="nav-sublink" href="#wf-06">06 · MediaNexus</a></li>
           </ul>
         </li>
         <li><a class="nav-link" href="#education">教育背景</a></li>
@@ -248,6 +269,180 @@
           <span class="exp-tag">前 3 秒强钩子</span>
           <span class="exp-tag">投放数据复盘</span>
           <span class="exp-tag">单条百万消耗</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-divider" />
+
+    <!-- Workflow / AI 短剧全流程自动化工作流 -->
+    <section class="resume-section" id="workflow" data-nav-group="workflow">
+      <div class="resume-section-content">
+        <div class="exp-kicker">自研管线 · 6 大程序全链路串联</div>
+        <div class="exp-header">
+          <div>
+            <h2 class="exp-title">工作流</h2>
+            <div class="exp-role-line">
+              <span class="exp-role-badge">AI 短剧全流程自动化生产</span>
+              <span>上游标准化拆镜 → 达芬奇四工具隔离轨道接力后期 → 本地离线机检归档</span>
+            </div>
+          </div>
+          <div class="exp-period">01 → 06</div>
+        </div>
+
+        <nav class="wf-overview" aria-label="工作流阶段速览">
+          <a class="wf-stage-pill" href="#wf-01"><span>01</span>剧本处理工作站</a>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <a class="wf-stage-pill" href="#wf-02"><span>02</span>Resolve AutoCut</a>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <a class="wf-stage-pill" href="#wf-03"><span>03</span>AutoMusic</a>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <a class="wf-stage-pill" href="#wf-04"><span>04</span>声契 SoundSync</a>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <a class="wf-stage-pill" href="#wf-05"><span>05</span>Auto Export</a>
+          <span class="wf-arrow" aria-hidden="true">→</span>
+          <a class="wf-stage-pill" href="#wf-06"><span>06</span>MediaNexus</a>
+        </nav>
+
+        <div class="wf-list">
+          <article class="wf-card" id="wf-01">
+            <div class="wf-card-head">
+              <div class="wf-card-title-wrap">
+                <span class="wf-step">01</span>
+                <h3 class="wf-name">剧本处理工作站</h3>
+              </div>
+              <div class="wf-meta">
+                <span class="wf-stage-tag">上游标准化拆镜</span>
+                <span class="wf-tech-tag">Agent Skill</span>
+              </div>
+            </div>
+            <div class="wf-card-body">
+              <div class="wf-col">
+                <div class="wf-col-label">核心功能</div>
+                <p>面向 AI 短剧前期的剧本视听优化与标准分镜编写 Skill。按导演思维自动拆解全集剧本，输出统一格式的纯净 <code>.md + .docx</code> 分镜提示词文档（连续时间轴、十槽位视听描述、空间轴线锁定及双层负面约束，整块复制即可投入抽卡平台生成）。</p>
+              </div>
+              <div class="wf-col wf-col--impact">
+                <div class="wf-col-label">实际工作效果</div>
+                <p>从源头锁定「剧情零漏拍、台词一字不改、无 BGM / 无水印 / 不越轴」，将反复沟通修改的拆镜工作彻底标准化，大幅压低 AI 抽卡废片率，并为下游自动配乐、离线字幕和无字幕切版扫清障碍。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="wf-card" id="wf-02">
+            <div class="wf-card-head">
+              <div class="wf-card-title-wrap">
+                <span class="wf-step">02</span>
+                <h3 class="wf-name">Resolve AutoCut</h3>
+              </div>
+              <div class="wf-meta">
+                <span class="wf-stage-tag">达芬奇接力 · 选片精剪</span>
+                <span class="wf-tech-tag">DaVinci Resolve MCP 插件 + Skill</span>
+              </div>
+            </div>
+            <div class="wf-card-body">
+              <div class="wf-col">
+                <div class="wf-col-label">核心功能</div>
+                <p>面向达芬奇的 AIGC 多抽卡自动剪辑工具。导入同分镜多 Take 素材后先做本地 FFmpeg 物理质检与同屏联络表采样，结合离线 Qwen3-ASR / 强制对齐与本地多模态 Agent 完成选片、去废和精剪；提供 7 种剪辑模式，人工确认策略表后非破坏性落轨至固定模板。</p>
+              </div>
+              <div class="wf-col wf-col--impact">
+                <div class="wf-col-label">实际工作效果</div>
+                <p>零额外云端 VLM API 成本完成批量选片与粗/精剪；生成「V1 主轨 + V2/V3 禁用备选轨（按 <code>D</code> 键秒切）+ 局部补拍自动覆轨静音原错词 + 穿帮 Marker 标红」，穿帮仅需补抽局部片段，大幅节省算力与手工挑片耗时。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="wf-card" id="wf-03">
+            <div class="wf-card-head">
+              <div class="wf-card-title-wrap">
+                <span class="wf-step">03</span>
+                <h3 class="wf-name">AutoMusic</h3>
+              </div>
+              <div class="wf-meta">
+                <span class="wf-stage-tag">达芬奇接力 · 智能配乐</span>
+                <span class="wf-tech-tag">MCP Server + Skill + CLI</span>
+              </div>
+            </div>
+            <div class="wf-card-body">
+              <div class="wf-col">
+                <div class="wf-col-label">核心功能</div>
+                <p>面向短剧的 AI 智能配乐与达芬奇自动落轨工具。解析 V1 切镜生成剧情联络表与音频预览，由 Agent 理解情绪转折并从本地 11 类情绪曲库选曲；程序侧完成 SHA-256 指纹防重（同集不重 + 前后 5 集双向防重）、波形选段、-23 LUFS 响度烘焙与淡入淡出，按 ±0.6s 吸附切镜帧以双轨交替安全落轨，支持局部替换与事务回滚。</p>
+              </div>
+              <div class="wf-col wf-col--impact">
+                <div class="wf-col-label">实际工作效果</div>
+                <p>零额外模型 API 依赖，彻底解决多集短剧人工找歌慢、跨集撞歌、响度不均和误碰原音轨的问题；全剧配乐与返修迭代从小时级压缩到分钟级，且仅操作隔离自动轨，全程可逆可控。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="wf-card" id="wf-04">
+            <div class="wf-card-head">
+              <div class="wf-card-title-wrap">
+                <span class="wf-step">04</span>
+                <h3 class="wf-name">声契 SoundSync</h3>
+              </div>
+              <div class="wf-meta">
+                <span class="wf-stage-tag">达芬奇接力 · 离线字幕</span>
+                <span class="wf-tech-tag">Qt 6 桌面应用 + 达芬奇插件 + Agent 接口</span>
+              </div>
+            </div>
+            <div class="wf-card-body">
+              <div class="wf-col">
+                <div class="wf-col-label">核心功能</div>
+                <p>本地离线文稿匹配与字幕制作工作台。内置本地模型管理（默认 Qwen3-ASR 0.6B + ForcedAligner 0.6B），支持双声道波形预览、按中单/英双等预设批量拆分文稿、多集批量识别与句级容错强对齐、逐句校对与多格式导出，并可一键提取达芬奇时间线音频并将精准字幕直接回写为原生字幕轨。</p>
+              </div>
+              <div class="wf-col wf-col--impact">
+                <div class="wf-col-label">实际工作效果</div>
+                <p>全流程本地离线推理，确保未上线原片与剧本不出内网、守护版权安全；一次确认即可批量跑完多集对轨与原生字幕回写，替代传统手工听打、人工断行与逐集导轴的繁琐重复操作。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="wf-card" id="wf-05">
+            <div class="wf-card-head">
+              <div class="wf-card-title-wrap">
+                <span class="wf-step">05</span>
+                <h3 class="wf-name">Auto Export</h3>
+              </div>
+              <div class="wf-meta">
+                <span class="wf-stage-tag">达芬奇接力 · 批量交付</span>
+                <span class="wf-tech-tag">DaVinci Resolve Fusion 原生脚本插件</span>
+              </div>
+            </div>
+            <div class="wf-card-body">
+              <div class="wf-col">
+                <div class="wf-col-label">核心功能</div>
+                <p>达芬奇多版本自动切换与五版本无人值守批量交付工具。自动扫描全项目配乐、词条与字幕轨道，支持「普通 / 无音乐 / 无字幕 / 恢复」一键互斥切换与批量导出 SRT；内置交付面板自动匹配目录与预设，按「高清版、无音乐版、无字幕版、油管水印版、免费集水印版」分批自动切轨并无人值守渲染，规避分辨率预设重置坑点并支持异常回滚。</p>
+              </div>
+              <div class="wf-col wf-col--impact">
+                <div class="wf-col-label">实际工作效果</div>
+                <p>将短剧交付阶段最耗时、最易手误漏关轨道的「5 套发行母版 + 全集 SRT」重复切换与排队导出变为一键无人值守批跑，显著降低错版、漏轨、覆盖误删等交付事故风险。</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="wf-card" id="wf-06">
+            <div class="wf-card-head">
+              <div class="wf-card-title-wrap">
+                <span class="wf-step">06</span>
+                <h3 class="wf-name">MediaNexus</h3>
+              </div>
+              <div class="wf-meta">
+                <span class="wf-stage-tag">离线机检与归档</span>
+                <span class="wf-tech-tag">PySide6 桌面工具</span>
+                <a class="wf-repo-link" href="https://github.com/Zxgaoq/MediaNexus" target="_blank" rel="noopener">GitHub →</a>
+              </div>
+            </div>
+            <div class="wf-card-body">
+              <div class="wf-col">
+                <div class="wf-col-label">核心功能</div>
+                <p>一体化「NAS 素材同步 + 本地视频质检（QC）」桌面软件。前半段提供项目导航 / 本地 / NAS 三栏视图、模糊关联与 SQLite 本地索引缓存；后半段基于 FFmpeg 单次解码复用引擎，批量自动检测黑帧、黑边、静音分级、文件属性一致性及多版本横向比对，一键导出可审阅的 Excel 质检报告。</p>
+              </div>
+              <div class="wf-col wf-col--impact">
+                <div class="wf-col-label">实际工作效果</div>
+                <p>贯穿中期素材拉取与终期成片交付，实现 100% 机检全覆盖，彻底消除多版本成片靠肉眼抽检带来的黑帧、静音、版本不一致等漏检隐患，同时解决 NAS 遍历卡顿，显著提升终审与归档入库效率。</p>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
